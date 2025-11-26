@@ -6,12 +6,14 @@
                     <span class="text-sm text-gray-700">{{ Auth::user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
-                        <button type="submit" class="px-4 py-1.5 border rounded text-sm text-gray-700 hover:bg-gray-50">Log out</button>
+                        <button type="submit" class="px-4 py-1.5 border rounded text-sm text-gray-700 hover:bg-gray-50">Log
+                            out</button>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="px-4 py-1.5 text-sm text-gray-700">Log in</a>
                     @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="px-4 py-1.5 border rounded text-sm text-gray-700 hover:bg-gray-50">Register</a>
+                        <a href="{{ route('register') }}"
+                            class="px-4 py-1.5 border rounded text-sm text-gray-700 hover:bg-gray-50">Register</a>
                     @endif
                 @endauth
             @endif
@@ -29,7 +31,7 @@
             <div>
                 <select wire:model.live="document_type" class="border p-2 rounded w-full">
                     <option value="">Select Document Type</option>
-                    @foreach($this->documentTypes as $type)
+                    @foreach ($this->documentTypes as $type)
                         <option value="{{ $type }}">{{ $type }}</option>
                     @endforeach
                 </select>
@@ -41,7 +43,7 @@
             <div>
                 <select wire:model.live="district" class="border p-2 rounded w-full">
                     <option value="">Select District</option>
-                    @foreach($this->districts as $district)
+                    @foreach ($this->districts as $district)
                         <option value="{{ $district }}">{{ $district }}</option>
                     @endforeach
                 </select>
@@ -51,9 +53,10 @@
             </div>
 
             <div>
-                <select wire:model.live="anchal" class="border p-2 rounded w-full" @if(!$this->districts->count()) disabled @endif>
+                <select wire:model.live="anchal" class="border p-2 rounded w-full"
+                    @if (!$this->districts->count()) disabled @endif>
                     <option value="">Select Anchal Office</option>
-                    @foreach($this->anchals as $anchal)
+                    @foreach ($this->anchals as $anchal)
                         <option value="{{ $anchal }}">{{ $anchal }}</option>
                     @endforeach
                 </select>
@@ -63,9 +66,10 @@
             </div>
 
             <div>
-                <select wire:model.live="mauza" class="border p-2 rounded w-full" @if(!$this->mauzas->count()) disabled @endif>
+                <select wire:model.live="mauza" class="border p-2 rounded w-full"
+                    @if (!$this->mauzas->count()) disabled @endif>
                     <option value="">Select Mauza</option>
-                    @foreach($this->mauzas as $mauza)
+                    @foreach ($this->mauzas as $mauza)
                         <option value="{{ $mauza }}">{{ $mauza }}</option>
                     @endforeach
                 </select>
@@ -75,9 +79,10 @@
             </div>
 
             <div>
-                <select wire:model.live="thana_no" class="border p-2 rounded w-full" @if(!$this->thanas->count()) disabled @endif>
+                <select wire:model.live="thana_no" class="border p-2 rounded w-full"
+                    @if (!$this->thanas->count()) disabled @endif>
                     <option value="">Select Thana No.</option>
-                    @foreach($this->thanas as $thana)
+                    @foreach ($this->thanas as $thana)
                         <option value="{{ $thana }}">{{ $thana }}</option>
                     @endforeach
                 </select>
@@ -88,11 +93,13 @@
         </div>
 
         <div class="flex flex-wrap gap-3 mb-6">
-            <button wire:click="search" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Search</button>
-            <button wire:click="resetSelection" class="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700">Reset</button>
+            <button wire:click="search"
+                class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Search</button>
+            <button wire:click="resetSelection"
+                class="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700">Reset</button>
         </div>
 
-        @if(!$result)
+        @if (!$result)
             <p class="text-gray-600 text-center py-8">Please select the filter to see the right details.</p>
         @elseif($documents->isEmpty())
             <p class="text-red-500 text-center py-8">No documents found for the given filters.</p>
@@ -112,20 +119,26 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($documents as $document)
+                        @foreach ($documents as $document)
                             <tr class="hover:bg-gray-50">
                                 <td class="border p-3">{{ $document->title }}</td>
                                 <td class="border p-3">{{ $document->district }}</td>
                                 <td class="border p-3">{{ $document->anchal }}</td>
                                 <td class="border p-3">{{ $document->mauza }}</td>
                                 <td class="border p-3">-</td>
-                                <td class="border p-3">{{ $document->file_path ? basename($document->file_path) : '-' }}</td>
+                                <td class="border p-3">
+                                    {{ $document->file_path ? basename($document->file_path) : '-' }}</td>
                                 <td class="border p-3">₹{{ $document->price }}</td>
                                 <td class="border p-3 text-center">
-                                     <a href="{{ url('/document/' . $document->id) }}" class="bg-blue-500 text-white px-4 py-2 rounded">Preview</a>
+                                    <a href="{{ url('/document/' . $document->id . '?type=primary') }}"
+                                        class="bg-blue-500 text-white px-4 py-2 rounded">
+                                        Preview
+                                    </a>
+
                                 </td>
+
                             </tr>
-                            @foreach($document->files as $file)
+                            @foreach ($document->files as $file)
                                 <tr class="hover:bg-gray-50">
                                     <td class="border p-3">{{ $document->title }}</td>
                                     <td class="border p-3">{{ $document->district }}</td>
@@ -135,8 +148,13 @@
                                     <td class="border p-3">{{ basename($file->file_path) }}</td>
                                     <td class="border p-3">₹{{ $file->price ?? $document->price }}</td>
                                     <td class="border p-3 text-center">
-                                         <a href="{{ url('/document/' . $document->id) }}" class="bg-blue-500 text-white px-4 py-2 rounded">Preview</a>
+                                        <a href="{{ url('/document/' . $document->id . '?type=additional&file_id=' . $file->id) }}"
+                                            class="bg-blue-500 text-white px-4 py-2 rounded">
+                                            Preview
+                                        </a>
+
                                     </td>
+
                                 </tr>
                             @endforeach
                         @endforeach
